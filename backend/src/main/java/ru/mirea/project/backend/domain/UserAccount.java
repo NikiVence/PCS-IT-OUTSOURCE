@@ -46,6 +46,22 @@ public class UserAccount {
         return passwordHash;
     }
 
+    public Integer getId() {
+        return id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public UserRole getRole() {
+        return role;
+    }
+
     public boolean isActive() {
         return active;
     }

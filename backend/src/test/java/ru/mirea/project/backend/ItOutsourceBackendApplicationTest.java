@@ -3,6 +3,9 @@ package ru.mirea.project.backend;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import ru.mirea.project.backend.repository.CategoryRepository;
+import ru.mirea.project.backend.repository.RequestNoteRepository;
+import ru.mirea.project.backend.repository.ServiceRequestRepository;
 import ru.mirea.project.backend.repository.UserAccountRepository;
 
 // Проверка контекста без внешней БД. Миграции проверяются на PostgreSQL.
@@ -12,6 +15,15 @@ class ItOutsourceBackendApplicationTest {
 
     @MockitoBean
     private UserAccountRepository userAccountRepository;
+
+    @MockitoBean
+    private ServiceRequestRepository serviceRequestRepository;
+
+    @MockitoBean
+    private CategoryRepository categoryRepository;
+
+    @MockitoBean
+    private RequestNoteRepository requestNoteRepository;
 
     @Test
     void contextLoads() {
