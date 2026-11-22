@@ -9,6 +9,7 @@ import java.util.UUID;
 
 public record BulkRequest(
         @NotEmpty
+        @jakarta.validation.constraints.Size(max = 100)
         List<@NotNull UUID> publicIds,
         @NotNull
         BulkRequestOperation operation,

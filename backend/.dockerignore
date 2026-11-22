@@ -1,0 +1,4 @@
+target/
+.env
+demo-credentials.txt
+.git/

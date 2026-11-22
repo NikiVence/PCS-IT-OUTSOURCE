@@ -78,4 +78,23 @@ public class UserAccount {
         account.mustChangePassword = false;
         return account;
     }
+
+    public String getEmail() { return email; }
+    public boolean isMustChangePassword() { return mustChangePassword; }
+    public void setPasswordHash(String value) { passwordHash = value; }
+    public void setMustChangePassword(boolean value) { mustChangePassword = value; }
+    public void updateProfile(String username, String fullName, String email, UserRole role, boolean active) {
+        this.username = username;
+        this.fullName = fullName;
+        this.email = email;
+        this.role = role;
+        this.active = active;
+    }
+    public static UserAccount create(String username, String fullName, String email,
+                                     UserRole role, String hash) {
+        UserAccount account = createAdmin(username, fullName, email, hash);
+        account.role = role;
+        account.mustChangePassword = true;
+        return account;
+    }
 }

@@ -74,7 +74,7 @@ public class CategoryController {
 
     private UserAccount currentUser(Principal principal) {
         if (principal == null) {
-            throw new ResponseStatusException(FORBIDDEN, "Требуется авторизация");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Требуется авторизация");
         }
 
         return userAccounts.findByUsername(principal.getName())

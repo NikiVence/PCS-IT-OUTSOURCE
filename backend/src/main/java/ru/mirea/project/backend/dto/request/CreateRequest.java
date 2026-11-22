@@ -21,6 +21,7 @@ public record CreateRequest(
 
         RequestPriority priority,
 
+        @jakarta.validation.constraints.Digits(integer = 10, fraction = 2)
         BigDecimal numericIndicator,
 
         Boolean booleanIndicator,

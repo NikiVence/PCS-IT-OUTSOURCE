@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>IT Outsource · Swagger</title>
+    <link rel="stylesheet" href="/swagger-ui/swagger-ui.css" />
+  </head>
+  <body>
+    <div id="swagger-ui"></div>
+    <script src="/swagger-ui/swagger-ui-bundle.js"></script>
+    <script>
+      const tokens = JSON.parse(sessionStorage.getItem("it-session") || "null");
+      if (!tokens) {
+        location.href = "/";
+      } else {
+        window.ui = SwaggerUIBundle({
+          url: "/v3/api-docs",
+          dom_id: "#swagger-ui",
+          requestInterceptor: (request) => {
+            request.headers.Authorization = "Bearer " + tokens.accessToken;
+            return request;
+          },
+        });
+      }
+    </script>
+  </body>
+</html>

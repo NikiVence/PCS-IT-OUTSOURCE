@@ -1,40 +1,61 @@
 package ru.mirea.project.backend.controller;
 
-import java.util.Map;
+import static org.springframework.http.HttpStatus.*;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import ru.mirea.project.backend.dto.LoginRequest;
-import ru.mirea.project.backend.service.AuthService;
+import jakarta.validation.constraints.NotBlank;
+import java.security.Principal;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+import org.springframework.web.bind.annotation.*;
+import ru.mirea.project.backend.dto.*;
+import ru.mirea.project.backend.repository.UserAccountRepository;
+import ru.mirea.project.backend.security.*;
+import ru.mirea.project.backend.service.LoginSessions;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
+  private final LoginSessions login;
+  private final UserAccountRepository users;
+  private final SessionService sessions;
 
-    private final AuthService authService;
+  public AuthController(LoginSessions login, UserAccountRepository users, SessionService sessions) {
+    this.login = login;
+    this.users = users;
+    this.sessions = sessions;
+  }
 
-    public AuthController(AuthService authService) {
-        this.authService = authService;
-    }
+  public record Refresh(@NotBlank String refreshToken) {}
 
-    @PostMapping("/login")
-    public ResponseEntity<Map<String, Boolean>> login(
-            @Valid @RequestBody LoginRequest request) {
+  public record PasswordChange(@NotBlank String currentPassword, @NotBlank String newPassword) {}
 
-        boolean authenticated = authService.credentialsAreValid(
-                request.username(), request.password()
-        );
+  @PostMapping("/login")
+  public LoginSessions.Tokens login(
+      @Valid @RequestBody LoginRequest input, HttpServletRequest request) {
+    var result = login.login(input.username(), input.password(), request.getRemoteAddr());
+    request.setAttribute("auditUser", result.user().username());
+    return result;
+  }
 
-        if (!authenticated) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("authenticated", false));
-        }
+  @PostMapping("/refresh")
+  public LoginSessions.Tokens refresh(@Valid @RequestBody Refresh input) {
+    return login.refresh(input.refreshToken());
+  }
 
-        return ResponseEntity.ok(Map.of("authenticated", true));
-    }
+  @GetMapping("/me")
+  public AccountResponse me(Principal principal) {
+    return AccountResponse.from(users.findByUsername(principal.getName()).orElseThrow());
+  }
+
+  @PostMapping("/logout")
+  public void logout(JwtAuthenticationToken auth) {
+    sessions.revoke(auth.getToken().getClaimAsString("sid"));
+  }
+
+  @PostMapping("/change-password")
+  public LoginSessions.Tokens changePassword(
+      @Valid @RequestBody PasswordChange input, Principal principal) {
+    return login.changePassword(principal.getName(), input.currentPassword(), input.newPassword());
+  }
 }

@@ -50,6 +50,16 @@ public class GlobalExceptionHandler {
         return error(HttpStatus.CONFLICT, "Нарушено ограничение целостности данных");
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ApiError> handleIllegalArgument() {
+        return error(HttpStatus.BAD_REQUEST, "Недопустимое значение параметра");
+    }
+
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    public ResponseEntity<ApiError> handleLargeFile() {
+        return error(HttpStatus.PAYLOAD_TOO_LARGE, "CSV-файл должен быть меньше 2 МБ");
+    }
+
     private ResponseEntity<ApiError> error(HttpStatus status, String message) {
         ApiError body = new ApiError(
                 status.value(),

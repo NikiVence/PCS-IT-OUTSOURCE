@@ -81,7 +81,7 @@ public class ServiceRequestService {
         List<ServiceRequest> result = requests.findAll(buildSearchSpecification(filters), sort);
         StringBuilder csv = new StringBuilder();
         csv.append("requestNumber,publicId,title,description,category,status,priority,createdAt,updatedAt,")
-                .append("takenAt,closedAt,rating,numericIndicator,booleanIndicator,computedIndicator,archived,tags\r\n");
+                .append("takenAt,closedAt,rating,numericIndicator,booleanIndicator,computedIndicator,archived,tags,externalCode\r\n");
 
         for (ServiceRequest request : result) {
             String tags = request.getTags().stream().sorted()
@@ -103,7 +103,8 @@ public class ServiceRequestService {
                     csvCell(request.getBooleanIndicator(), false),
                     csvCell(request.getComputedIndicator(), false),
                     csvCell(request.isArchived(), false),
-                    csvCell(tags, true)
+                    csvCell(tags, true),
+                    csvCell(request.getExternalCode(), false)
             )));
         }
         return csv.toString().getBytes(StandardCharsets.UTF_8);
@@ -173,6 +174,7 @@ public class ServiceRequestService {
                                      String tag,
                                      UserAccount actor) {
         ServiceRequest request = findRequest(publicId);
+        checkClientCanEdit(request, actor, request.getStatus());
         switch (operation) {
             case ARCHIVE -> request.setArchived(true);
             case RESTORE -> request.setArchived(false);
@@ -189,6 +191,10 @@ public class ServiceRequestService {
                 if (!isAllowedTransition(request.getStatus(), status)) {
                     throw new ResponseStatusException(HttpStatus.CONFLICT,
                             "Недопустимый переход статуса заявки");
+                }
+                if (status == RequestStatus.IN_PROGRESS && request.getExecutor() == null
+                        && actor.getRole() == UserRole.EXECUTOR) {
+                    request.setExecutor(actor);
                 }
                 if (status == RequestStatus.IN_PROGRESS && request.getTakenAt() == null) {
                     request.setTakenAt(LocalDateTime.now());
@@ -209,9 +215,9 @@ public class ServiceRequestService {
 
     @Transactional
     public RequestResponse createRequest(CreateRequest input, UserAccount actor) {
-        if (actor.getRole() != UserRole.CLIENT) {
+        if (actor.getRole() != UserRole.CLIENT && actor.getRole() != UserRole.ADMIN) {
             throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN, "Создавать заявки может только клиент");
+                    HttpStatus.FORBIDDEN, "Создавать заявки может клиент или администратор");
         }
 
         Category category = findRequestCategory(input.categoryId());
@@ -268,6 +274,10 @@ public class ServiceRequestService {
                     HttpStatus.CONFLICT, "Оценить можно только закрытую заявку");
         }
 
+        if (input.status() == RequestStatus.IN_PROGRESS && request.getExecutor() == null
+                && actor.getRole() == UserRole.EXECUTOR) {
+            request.setExecutor(actor);
+        }
         if (input.status() == RequestStatus.IN_PROGRESS && request.getTakenAt() == null) {
             request.setTakenAt(LocalDateTime.now());
         }
@@ -299,6 +309,9 @@ public class ServiceRequestService {
         }
 
         ServiceRequest request = findRequest(publicId);
+        if (!request.isArchived()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Сначала архивируйте заявку");
+        }
         if (notes.existsByRequest_Id(request.getId())) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
@@ -323,9 +336,30 @@ public class ServiceRequestService {
         return toResponse(requests.saveAndFlush(request));
     }
 
+    @Transactional(readOnly = true)
+    public void checkEditAccess(UUID publicId, UserAccount actor) {
+        ServiceRequest request = findRequest(publicId);
+        checkClientCanEdit(request, actor, request.getStatus());
+    }
+
+    @Transactional
+    public RequestNoteResponse editNote(UUID publicId, Long noteId, CreateNoteRequest input, UserAccount actor) {
+        RequestNote note = findNote(publicId, noteId);
+        if (actor.getRole() != UserRole.ADMIN && !Objects.equals(note.getAuthor().getId(), actor.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Изменить заметку может автор или администратор");
+        }
+        note.setText(input.text().trim());
+        return toNoteResponse(notes.saveAndFlush(note));
+    }
+
     private void checkClientCanEdit(ServiceRequest request,
                                    UserAccount actor,
                                    RequestStatus nextStatus) {
+        if (actor.getRole() == UserRole.EXECUTOR && request.getExecutor() != null
+                && !Objects.equals(request.getExecutor().getId(), actor.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "Заявку уже обрабатывает другой исполнитель");
+        }
         if (actor.getRole() == UserRole.CLIENT) {
             if (!Objects.equals(request.getClient().getId(), actor.getId())) {
                 throw new ResponseStatusException(
@@ -438,6 +472,9 @@ public class ServiceRequestService {
 
     private Sort createSort(String sortBy, String direction) {
         String field = switch (sortBy) {
+            case "title" -> "title";
+            case "priority" -> "priority";
+            case "numericIndicator" -> "numericIndicator";
             case "createdAt" -> "createdAt";
             case "updatedAt" -> "updatedAt";
             case "requestNumber" -> "requestNumber";

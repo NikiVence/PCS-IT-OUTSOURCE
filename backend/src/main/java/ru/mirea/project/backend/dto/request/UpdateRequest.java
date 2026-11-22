@@ -32,6 +32,7 @@ public record UpdateRequest(
         @Max(5)
         Integer rating,
 
+        @jakarta.validation.constraints.Digits(integer = 10, fraction = 2)
         BigDecimal numericIndicator,
 
         Boolean booleanIndicator,

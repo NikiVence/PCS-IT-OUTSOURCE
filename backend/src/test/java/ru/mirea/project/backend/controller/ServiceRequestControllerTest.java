@@ -65,8 +65,8 @@ class ServiceRequestControllerTest {
     @Test
     void deniesRequestReadsWithoutAuthenticatedPrincipal() throws Exception {
         mvc.perform(get("/api/requests"))
-                .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.status").value(403));
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.status").value(401));
     }
 
     @Test

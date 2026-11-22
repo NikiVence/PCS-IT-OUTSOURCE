@@ -131,19 +131,37 @@ public class ServiceRequestController {
 
     @DeleteMapping("/{uuid}")
     public ResponseEntity<Void> deleteRequest(@PathVariable UUID uuid, Principal principal) {
-        requests.deleteRequest(uuid, currentUser(principal));
+        requests.checkEditAccess(uuid, currentUser(principal));
+        requests.archiveRequest(uuid);
         return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/{uuid}/archive")
     public RequestResponse archiveRequest(@PathVariable UUID uuid, Principal principal) {
-        currentUser(principal);
+        requests.checkEditAccess(uuid, currentUser(principal));
         return requests.archiveRequest(uuid);
+    }
+
+    @PostMapping("/{uuid}/restore")
+    public RequestResponse restorePost(@PathVariable UUID uuid, Principal principal) {
+        return restoreRequest(uuid, principal);
+    }
+
+    @DeleteMapping("/{uuid}/permanent")
+    public ResponseEntity<Void> permanent(@PathVariable UUID uuid, Principal principal) {
+        requests.deleteRequest(uuid, currentUser(principal));
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{uuid}/notes/{noteId}")
+    public RequestNoteResponse editNote(@PathVariable UUID uuid,@PathVariable Long noteId,
+            @Valid @RequestBody CreateNoteRequest input,Principal principal) {
+        return requests.editNote(uuid,noteId,input,currentUser(principal));
     }
 
     @PatchMapping("/{uuid}/restore")
     public RequestResponse restoreRequest(@PathVariable UUID uuid, Principal principal) {
-        currentUser(principal);
+        requests.checkEditAccess(uuid, currentUser(principal));
         return requests.restoreRequest(uuid);
     }
 
@@ -278,7 +296,7 @@ public class ServiceRequestController {
 
     private UserAccount currentUser(Principal principal) {
         if (principal == null) {
-            throw new ResponseStatusException(FORBIDDEN, "Требуется авторизация");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Требуется авторизация");
         }
 
         return userAccounts.findByUsername(principal.getName())

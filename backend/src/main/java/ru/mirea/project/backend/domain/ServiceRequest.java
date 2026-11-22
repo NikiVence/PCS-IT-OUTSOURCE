@@ -153,6 +153,12 @@ public class ServiceRequest {
         return publicId;
     }
 
+    @Generated(event = EventType.INSERT)
+    @Column(name = "external_code", insertable = false, updatable = false)
+    private String externalCode;
+
+    public String getExternalCode() { return externalCode; }
+
     public Long getRequestNumber() {
         return requestNumber;
     }

@@ -9,8 +9,10 @@ import ru.mirea.project.backend.repository.ServiceRequestRepository;
 import ru.mirea.project.backend.repository.UserAccountRepository;
 
 // Проверка контекста без внешней БД. Миграции проверяются на PostgreSQL.
-@SpringBootTest(properties = "spring.autoconfigure.exclude="
-        + "org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration")
+@SpringBootTest(properties = {
+    "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration",
+    "app.jwt.secret-base64=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+})
 class ItOutsourceBackendApplicationTest {
 
     @MockitoBean
@@ -24,6 +26,9 @@ class ItOutsourceBackendApplicationTest {
 
     @MockitoBean
     private RequestNoteRepository requestNoteRepository;
+
+    @MockitoBean
+    private org.springframework.jdbc.core.JdbcTemplate jdbcTemplate;
 
     @Test
     void contextLoads() {
