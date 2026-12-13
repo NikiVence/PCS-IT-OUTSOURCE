@@ -1,0 +1,9 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_requests" android:title="@string/main_title_25" />
+    <item android:id="@+id/nav_analytics" android:title="@string/main_title_26" />
+    <item android:id="@+id/nav_categories" android:title="@string/main_title_27" />
+    <item android:id="@+id/nav_users" android:title="@string/main_title_28" />
+    <item android:id="@+id/nav_audit" android:title="@string/main_title_29" />
+    <item android:id="@+id/nav_password" android:title="@string/main_title_30" />
+    <item android:id="@+id/nav_logout" android:title="@string/main_title_31" />
+</menu>

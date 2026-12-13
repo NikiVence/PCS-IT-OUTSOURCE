@@ -1,5 +1,26 @@
 # IT Outsource
 
+## КР №4. Android-приложение
+
+Готов нативный Java-клиент в [`android-client/`](android-client/README.md), подключённый к backend КР3. Запуск на Mac из корня:
+
+```bash
+./android-client/run.sh
+```
+
+Скрипт поднимает Docker/backend, собирает APK и открывает приложение на эмуляторе. Локальные демо-пароли: `backend/demo-credentials.txt`. Android Studio для Apple Silicon открывает каталог **android-client**, а IntelliJ — прежние Maven-проекты. Подробности, запуск на телефоне, CSV и сценарий демонстрации — в [инструкции Android](android-client/README.md). [Соответствие требованиям и результаты проверок](docs/KR4.md).
+
+Для защиты распределяем четыре области единого проекта:
+
+| Участник | Часть КР4 | Что объяснять |
+|---|---|---|
+| 1 — Ильгиз | Вход, смена пароля, JWT/refresh, Android Keystore, связь со Spring Boot | `LoginActivity`, `ApiProvider`, `SessionManager`, `EncryptedTokenStore`, interceptor/authenticator; путь запроса в backend |
+| 2 | Заявки, карточка, форма и заметки | RecyclerView, callbacks, DTO, клиентская проверка, `version`, серверные права |
+| 3 | Поиск, фильтры, пагинация, массовые операции, CSV | Query-параметры, выбор нескольких записей, multipart, Content URI / SAF, предпросмотр |
+| 4 | Статистика, категории, пользователи, аудит и проверка сборки | Ролевое меню, агрегаты, справочник, Gradle, debug/release, unit- и Android-тесты |
+
+Распределение — для изучения и защиты уже единого приложения. Все участники должны понимать общий поток данных.
+
 ## КР №3. Запуск веб-приложения
 
 Backend и веб-интерфейс находятся в `backend/`. Требуется запущенный Docker Desktop. Из корня репозитория выполните:

@@ -1,0 +1,34 @@
+<resources>
+    <string name="activity_login_text_1">IT OUTSOURCE</string>
+    <string name="activity_login_text_2">Войти в рабочее пространство</string>
+    <string name="activity_login_text_3">Заявки, команда и история обращений</string>
+    <string name="activity_login_hint_4">Логин</string>
+    <string name="activity_login_hint_5">Пароль</string>
+    <string name="activity_login_text_6">Войти</string>
+    <string name="dialog_change_password_hint_7">Текущий пароль</string>
+    <string name="dialog_change_password_hint_8">Новый пароль</string>
+    <string name="dialog_change_password_hint_9">Повторите новый пароль</string>
+    <string name="dialog_change_password_text_10">Минимум 12 символов, максимум 72 байта UTF-8.</string>
+    <string name="activity_list_hint_11">Поиск</string>
+    <string name="activity_list_text_12">Назад</string>
+    <string name="activity_list_text_13">Далее</string>
+    <string name="activity_request_edit_text_14">Название *</string>
+    <string name="activity_request_edit_text_15">Описание *</string>
+    <string name="activity_request_edit_text_16">Категория *</string>
+    <string name="activity_request_edit_text_17">Приоритет</string>
+    <string name="activity_request_edit_text_18">Статус</string>
+    <string name="activity_request_edit_text_19">Числовой показатель</string>
+    <string name="activity_request_edit_text_20">Логический показатель</string>
+    <string name="activity_request_edit_text_21">Теги (через запятую)</string>
+    <string name="activity_request_edit_text_22">Оценка (1–5)</string>
+    <string name="activity_request_edit_text_23">* Обязательные поля. Сервер дополнительно проверяет права, переходы статусов и версию записи.</string>
+    <string name="activity_request_edit_text_24">Сохранить</string>
+    <string name="main_title_25">Заявки</string>
+    <string name="main_title_26">Статистика</string>
+    <string name="main_title_27">Категории</string>
+    <string name="main_title_28">Пользователи</string>
+    <string name="main_title_29">Аудит</string>
+    <string name="main_title_30">Сменить пароль</string>
+    <string name="main_title_31">Выйти</string>
+    <string name="app_name">IT Outsource</string>
+</resources>
