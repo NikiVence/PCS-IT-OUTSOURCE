@@ -1,0 +1,24 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/activity_request_edit_text_14" android:layout_marginTop="12dp" />
+        <EditText android:id="@+id/req_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:hint="@string/activity_request_edit_text_14" android:inputType="textCapSentences" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/activity_request_edit_text_15" android:layout_marginTop="12dp" />
+        <EditText android:id="@+id/req_description" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:hint="@string/activity_request_edit_text_15" android:inputType="textMultiLine|textCapSentences" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/activity_request_edit_text_16" android:layout_marginTop="12dp" />
+        <Spinner android:id="@+id/req_category" android:layout_width="match_parent" android:layout_height="48dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/activity_request_edit_text_17" android:layout_marginTop="12dp" />
+        <Spinner android:id="@+id/req_priority" android:layout_width="match_parent" android:layout_height="48dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/activity_request_edit_text_18" android:layout_marginTop="12dp" />
+        <Spinner android:id="@+id/req_status" android:layout_width="match_parent" android:layout_height="48dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/activity_request_edit_text_19" android:layout_marginTop="12dp" />
+        <EditText android:id="@+id/req_number" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:hint="@string/activity_request_edit_text_19" android:inputType="numberDecimal|numberSigned" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/activity_request_edit_text_20" android:layout_marginTop="12dp" />
+        <Spinner android:id="@+id/req_flag" android:layout_width="match_parent" android:layout_height="48dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/activity_request_edit_text_21" android:layout_marginTop="12dp" />
+        <EditText android:id="@+id/req_tags" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:hint="@string/activity_request_edit_text_21" android:inputType="text" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/activity_request_edit_text_22" android:layout_marginTop="12dp" />
+        <EditText android:id="@+id/req_rating" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:hint="@string/activity_request_edit_text_22" android:inputType="number" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp" android:text="@string/activity_request_edit_text_23" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/req_save" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/activity_request_edit_text_24" />
+    </LinearLayout>
+</ScrollView>

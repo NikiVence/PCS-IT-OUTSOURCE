@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>IT Outsource · Поддержка</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">IT<span>Outsource</span></a
+      ><span class="sub">Рабочее пространство поддержки</span
+      ><span id="identity"></span><button id="logout" hidden>Выйти</button>
+    </header>
+    <main>
+      <section id="loginPanel" class="login card">
+        <p class="eyebrow">IT OUTSOURCE / СЛУЖБА ПОДДЕРЖКИ</p>
+        <h1>Войти в рабочее пространство</h1>
+        <p class="muted">Заявки, команда и история обращений в одном месте.</p>
+        <form id="loginForm">
+          <label
+            >Логин<input
+              name="username"
+              required
+              autocomplete="username"
+              autofocus /></label
+          ><label
+            >Пароль<input
+              name="password"
+              type="password"
+              required
+              autocomplete="current-password" /></label
+          ><button class="primary">Войти</button>
+        </form>
+      </section>
+      <section id="workspace" hidden>
+        <nav id="nav">
+          <button data-view="requests" class="selected">Заявки</button
+          ><button data-view="analytics">Аналитика</button
+          ><button data-view="categories">Категории</button
+          ><button data-view="users" data-admin>Пользователи</button
+          ><button data-view="import" data-admin>Импорт CSV</button
+          ><button data-view="audit" data-admin>Аудит</button
+          ><button data-view="password">Мой пароль</button
+          ><button data-view="swagger" data-admin>Swagger / API</button>
+        </nav>
+        <div id="content"></div>
+      </section>
+      <div id="message" role="status" hidden></div>
+    </main>
+    <dialog id="modal">
+      <div id="modalBody"></div>
+      <button id="closeModal" type="button">Закрыть</button>
+    </dialog>
+  </body>
+</html>

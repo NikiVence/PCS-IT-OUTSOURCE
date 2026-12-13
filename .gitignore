@@ -30,3 +30,14 @@ src/main/resources/db.properties
 # Generated reports and local build cache
 reports/
 .m2/
+
+# Local demo account passwords
+backend/demo-credentials.txt
+
+# Android local SDK, generated files and build outputs
+android-client/local.properties
+android-client/.gradle/
+android-client/.kotlin/
+android-client/**/build/
+android-client/captures/
+student-hub-suite-rebuilt/
